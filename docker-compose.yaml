@@ -5,7 +5,7 @@ services:
     ports:
       - "80:80"
     environment:
-      - SERVER_NAME=mysql
+      - DB_NAME=mysql
       - USERNAME=user
       - PASSWORD=password
       - DATABASE_NAME=outside-tracker

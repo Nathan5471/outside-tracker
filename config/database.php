@@ -13,11 +13,11 @@ function getDatabaseConnection() {
         }
     }
 
-    $serverName = getenv('SERVER_NAME');
+    $dbName = getenv('DB_NAME');
     $username = getenv('USERNAME');
     $password = getenv('PASSWORD');
     $databaseName = getenv('DATABASE_NAME');
-    $connection = new mysqli($serverName, $username, $password, $databaseName);
+    $connection = new mysqli($dbName, $username, $password, $databaseName);
     if ($connection->connect_error) {
         die("Connection failed: " . $connection->connect_error);
         return null;
