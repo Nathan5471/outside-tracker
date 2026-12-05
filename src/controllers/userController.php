@@ -14,6 +14,8 @@ class UserController {
             $this->logout();
         } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/user') {
             $this->getUserById();
+        } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/public/user/') {
+            $this->getUserByUsername();
         } else if ($requestMethod === 'DELETE' && $requestUrl === '/api/auth/user') {
             $this->deleteUser();
         }
@@ -69,6 +71,22 @@ class UserController {
         } else {
             $this->sendResponse(['error' => 'User not found.'], 404);
         }
+    }
+
+    private function getUserByUsername() {
+        $username = $_GET['username'] ?? '';
+        if (empty($username)) {
+            $this->sendResponse(['error' => 'Username is required.'], 400);
+        }
+        $user = User::getUserByUsername($username);
+        if (!$user) {
+            $this->sendResponse(['error' => 'User not found.'], 404);
+        }
+        $cleanUser = [
+            'id' => $user['id'],
+            'username' => $user['username']
+        ];
+        $this->sendResponse($cleanUser, 200);
     }
 
     private function logout() {

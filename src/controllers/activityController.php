@@ -17,6 +17,8 @@ class ActivityController {
             $this->handleGetUserActivities();
         } else if ($requestMethod === 'GET' && $requestUrl === '/api/activities/export') {
             $this->handleExportActivities();
+        } else if ($requestMethod === 'GET' && $requestUrl === '/api/activities/public/user/') {
+            $this->handleGetPublicUserActivities();
         } else if ($requestMethod === 'DELETE' && str_starts_with($requestUrl, '/api/activities/delete/')) {
             $this->handleDeleteActivity();
         }
@@ -134,6 +136,19 @@ class ActivityController {
         }
         fclose($output);
         exit;
+    }
+
+    private function handleGetPublicUserActivities() {
+        $username = $_GET['username'] ?? '';
+        if (empty($username)) {
+            $this->sendResponse(['error' => 'Username is required.'], 400);
+        }
+        $user = User::getUserByUsername($username);
+        if (!$user) {
+            $this->sendResponse(['error' => 'User not found.'], 404);
+        }
+        $activities = Activity::getUserAcitivities($user['id']);
+        $this->sendResponse($activities, 200);
     }
 
     private function handleDeleteActivity() {
