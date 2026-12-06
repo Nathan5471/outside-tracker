@@ -3,10 +3,12 @@
     require_once __DIR__ . "/../models/activity.php";
     $username = preg_replace('/\/profile\/(.*)/', '$1', $_SERVER['REQUEST_URI']);
     if (empty($username)) {
-        exit; // I'll add a 404 page later
+        include __DIR__ . "/404.php";
+        exit;
     }
     $user = User::getUserByUsername($username);
     if (!$user) {
+        include __DIR__ . "/404.php";
         exit;
     }
     $activities = Activity::getUserAcitivities($user['id']);
@@ -21,8 +23,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="../css/profile.css">
-        <link rel="stylesheet" href="../css/navbar.css">
+        <link rel="stylesheet" href="/css/profile.css">
+        <link rel="stylesheet" href="/css/navbar.css">
     </head>
     <body>
         <nav>
@@ -36,7 +38,7 @@
         </nav>
         <div class="container">
             <h1><?php echo $user['username']; ?>'s Profile</h1>
-            <div class="profileActivities">
+            <div class="profileContainer">
                 <div class="leftContainer">
                     <div class="activitiesList">
                         <div class="activitiesHeader">
