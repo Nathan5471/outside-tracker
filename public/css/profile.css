@@ -1,0 +1,238 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  background-color: #e6dfcd;
+  color: #333333;
+  font-family: "Bubblegum Sans", sans-serif;
+  font-style: normal;
+}
+
+h1 {
+  text-align: center;
+  font-size: 48px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.profileContainer {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  width: 100%;
+}
+
+.leftContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+
+.activitiesList {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 10px;
+  background-color: #5c765e;
+  width: 60%;
+}
+
+.activitiesHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.leftAuto {
+  margin-left: auto;
+}
+
+.activitiesList h2 {
+  font-size: 32px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+.activitiesHeader select {
+  appearance: base-select;
+  -webkit-appearance: base-select;
+  background-color: #8d9f8e;
+  border: none;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Unforunately the great Firefox hasn't implented this, so I have to look at the white select menu :(*/
+.activitiesHeader select::picker(select) {
+  background-color: #8d9f8e;
+  border: none;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+}
+
+.exportButton {
+  margin-left: 5px;
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 20px;
+  background-color: #8d9f8e;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.exportButton:hover {
+  background-color: #b9c4ba;
+}
+
+#searchActivities {
+  margin: 10px 0;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+  background-color: #8d9f8e;
+}
+
+#searchActivities:focus {
+  outline: none;
+}
+
+.scrollableContainer {
+  display: flex;
+  flex-direction: column;
+  max-height: 500px;
+  overflow-y: auto;
+  gap: 10px;
+}
+
+.activity {
+  display: flex;
+  flex-direction: row;
+  background-color: #8d9f8e;
+  text-decoration: none;
+  color: inherit;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.activity:hover {
+  background-color: #b9c4ba;
+}
+
+.activity p {
+  font-size: 20px;
+}
+
+.rightContent {
+  margin-left: auto;
+}
+
+.rightContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+}
+
+.dailyPercent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #5c765e;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.dailyPercent h2 {
+  font-size: 32px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+.dailyPercent p {
+  font-size: 28px;
+  font-size: 28px;
+  margin: 0px;
+  margin-top: 10px;
+}
+
+.dailyPercentContainer {
+  background-color: #f2dda1;
+  width: 100%;
+  height: 25px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dailyPercentProgress {
+  background-color: #e1b124;
+  height: 100%;
+  border-radius: 10px;
+}
+
+.heatmap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #5c765e;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.heatmap h2 {
+  font-size: 32px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+.heatmapGrid {
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  gap: 5px;
+}
+
+.heatmapCell {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.level0 {
+  background-color: #8d9f8e;
+}
+
+.level1 {
+  background-color: #f8ecc8;
+}
+
+.level2 {
+  background-color: #f2dda1;
+}
+
+.level3 {
+  background-color: #eac866;
+}
+
+.level4 {
+  background-color: #e1b124;
+}
