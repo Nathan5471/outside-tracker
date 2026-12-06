@@ -20,7 +20,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50%;
+  width: 33%;
 }
 
 .activitiesList {
@@ -131,12 +131,20 @@ body {
   margin-left: auto;
 }
 
+.middleContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 33%;
+}
+
 .rightContainer {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 50%;
+  width: 33%;
 }
 
 .dailyPercent {
