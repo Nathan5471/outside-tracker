@@ -1,11 +1,13 @@
 <?php
 require_once __DIR__ . '/../../config/database.php';
 
-class Activity {
-  public static function createActivity(int $userId, string $activityName, string $activityDate, int $activityLength) {
+class Activity
+{
+  public static function createActivity(int $userId, string $activityName, string $activityDate, int $activityLength)
+  {
     $db = getDatabaseConnection();
     if (!$db) {
-        return null;
+      return null;
     }
 
     $sql = "INSERT INTO activities (userId, activityName, activityDate, activityLength) VALUES (?, ?, ?, ?)";
@@ -16,16 +18,17 @@ class Activity {
     $stmt->close();
     $db->close();
     if ($result) {
-        return $newId;
+      return $newId;
     } else {
-        return null;
+      return null;
     }
   }
 
-  public static function updateActivity(int $id, string $activityName, string $activityDate, int $activityLength) {
+  public static function updateActivity(int $id, string $activityName, string $activityDate, int $activityLength)
+  {
     $db = getDatabaseConnection();
     if (!$db) {
-        return null;
+      return null;
     }
 
     $sql = "UPDATE activities SET activityName = ?, activityDate = ?, activityLength = ? WHERE id = ?";
@@ -37,10 +40,11 @@ class Activity {
     return $result;
   }
 
-  public static function getActivityById(int $id) {
+  public static function getActivityById(int $id)
+  {
     $db = getDatabaseConnection();
     if (!$db) {
-        return null;
+      return null;
     }
 
     $sql = "SELECT * FROM activities WHERE id = ?";
@@ -51,10 +55,11 @@ class Activity {
     return $result->fetch_assoc();
   }
 
-  public static function getUserAcitivities(int $userId) {
+  public static function getUserAcitivities(int $userId)
+  {
     $db = getDatabaseConnection();
     if (!$db) {
-        return null;
+      return null;
     }
 
     $sql = "SELECT * FROM activities WHERE userId = ?";
@@ -65,10 +70,11 @@ class Activity {
     return $result->fetch_all(MYSQLI_ASSOC);
   }
 
-  public static function deleteActivity(int $id) {
+  public static function deleteActivity(int $id)
+  {
     $db = getDatabaseConnection();
     if (!$db) {
-        return null;
+      return null;
     }
 
     $sql = "DELETE FROM activities WHERE id = ?";
@@ -80,4 +86,3 @@ class Activity {
     return $result;
   }
 }
-?>

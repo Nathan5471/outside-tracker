@@ -61,4 +61,3 @@ if ($requestUrl === '/signup') {
     $activityController = new ActivityController();
     $activityController->index();
 }
-?>

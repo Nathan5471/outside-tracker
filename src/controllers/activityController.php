@@ -2,8 +2,10 @@
 require_once __DIR__ . '/../models/activity.php';
 require_once __DIR__ . '/../models/user.php';
 
-class ActivityController {
-    public function index() {
+class ActivityController
+{
+    public function index()
+    {
         $requestUrl = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
         $requestMethod = $_SERVER['REQUEST_METHOD'];
 
@@ -24,7 +26,8 @@ class ActivityController {
         }
     }
 
-    private function handleCreate() {
+    private function handleCreate()
+    {
         $body = json_decode(file_get_contents('php://input'), true);
         $userId = $_SESSION['user_id'] ?? '';
         $activityName = $body['activityName'] ?? '';
@@ -50,7 +53,8 @@ class ActivityController {
         }
     }
 
-    private function handleUpdate() {
+    private function handleUpdate()
+    {
         $body = json_decode(file_get_contents('php://input'), true);
         $userId = $_SESSION['user_id'] ?? '';
         $activityId = $body['activityId'] ?? '';
@@ -81,7 +85,8 @@ class ActivityController {
         }
     }
 
-    private function handleGetActivity() {
+    private function handleGetActivity()
+    {
         $userId = $_SESSION['user_id'] ?? '';
         $id = $_GET['id'] ?? '';
         if (empty($userId)) {
@@ -102,7 +107,8 @@ class ActivityController {
         $this->sendResponse($activity, 200);
     }
 
-    private function handleGetUserActivities() {
+    private function handleGetUserActivities()
+    {
         $userId = $_SESSION['user_id'] ?? '';
         if (empty($userId)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
@@ -116,7 +122,8 @@ class ActivityController {
         $this->sendResponse($activities, 200);
     }
 
-    private function handleExportActivities() {
+    private function handleExportActivities()
+    {
         $userId = $_SESSION['user_id'] ?? '';
         if (empty($userId)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
@@ -138,7 +145,8 @@ class ActivityController {
         exit;
     }
 
-    private function handleGetPublicUserActivities() {
+    private function handleGetPublicUserActivities()
+    {
         $username = $_GET['username'] ?? '';
         if (empty($username)) {
             $this->sendResponse(['error' => 'Username is required.'], 400);
@@ -151,7 +159,8 @@ class ActivityController {
         $this->sendResponse($activities, 200);
     }
 
-    private function handleDeleteActivity() {
+    private function handleDeleteActivity()
+    {
         $userId = $_SESSION['user_id'] ?? '';
         $id = preg_replace('/\/api\/activities\/delete\/(\d+)/', '$1', $_SERVER['REQUEST_URI']);
         if (empty($userId)) {
@@ -177,11 +186,11 @@ class ActivityController {
         }
     }
 
-    private function sendResponse(mixed $data, int $statusCode) {
+    private function sendResponse(mixed $data, int $statusCode)
+    {
         http_response_code($statusCode);
         header('Content-Type: application/json');
         echo json_encode($data);
         exit;
     }
 }
-?>
