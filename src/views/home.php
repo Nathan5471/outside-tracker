@@ -229,9 +229,8 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                 username
             })
         }).then(response => response.json()).then(data => {
-            if (data.success) {
-                document.getElementById("friendUsername").value = "";
-                alert("Friend request sent!");
+            if (data.message) {
+                location.reload();
             } else {
                 alert(data.error || "Failed to send friend request.");
             }
@@ -248,7 +247,7 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                 id
             })
         }).then(response => response.json()).then(data => {
-            if (data.success) {
+            if (data.message) {
                 location.reload();
             } else {
                 alert(data.error || "Failed to accept friend request.");
@@ -266,7 +265,7 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                 id
             })
         }).then(response => response.json()).then(data => {
-            if (data.success) {
+            if (data.message) {
                 location.reload();
             } else {
                 alert(data.error || "Failed to decline friend request.");
@@ -284,7 +283,7 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                 id
             })
         }).then(response => response.json()).then(data => {
-            if (data.success) {
+            if (data.message) {
                 location.reload();
             } else {
                 alert(data.error || "Failed to cancel friend request.");
@@ -302,7 +301,7 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                 id
             })
         }).then(response => response.json()).then(data => {
-            if (data.success) {
+            if (data.message) {
                 location.reload();
             } else {
                 alert(data.error || "Failed to remove friend.");
