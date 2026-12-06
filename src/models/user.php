@@ -144,6 +144,21 @@ class User
     return $result;
   }
 
+  public static function deleteFriendRequest(int $friendRequestId)
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+    $sql = "DELETE FROM friend_requests WHERE id = ?";
+    $stmt = $db->prepare($sql);
+    $stmt->bind_param("i", $friendRequestId);
+    $result = $stmt->execute();
+    $stmt->close();
+    $db->close();
+    return $result;
+  }
+
   public static function deleteUser(int $id)
   {
     $db = getDatabaseConnection();

@@ -20,6 +20,10 @@ class UserController
             $this->acceptFriendRequest();
         } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/deny') {
             $this->denyFriendRequest();
+        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/cancel') {
+            $this->cancelFriendRequest();
+        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/remove') {
+            $this->removeFriend();
         } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/user') {
             $this->getUserById();
         } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/public/user/') {
@@ -187,11 +191,95 @@ class UserController
     private function denyFriendRequest()
     {
         $body = json_decode(file_get_contents('php://input'), true);
+        $userId = $_SESSION['user_id'] ?? '';
+        if (empty($userId)) {
+            $this->sendResponse(['error' => 'You are not logged in!'], 401);
+        }
+        $friendRequestId = $body['friend_request_id'] ?? '';
+        if (empty($friendRequestId)) {
+            $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
+        }
+        $friendRequest = User::getFriendRequestById($friendRequestId);
+        if (!$friendRequest || ($friendRequest['user1Id'] != $userId && $friendRequest['user2Id'] != $userId)) {
+            $this->sendResponse(['error' => 'Friend request not found.'], 404);
+        }
+        if ($friendRequest['accepted']) {
+            $this->sendResponse(['error' => 'Friend request already accepted.'], 400);
+        }
+        if ($friendRequest['user2Id'] != $userId) {
+            $this->sendResponse(['error' => 'You are not authorized to deny this friend request.'], 403);
+        }
+        $result = User::denyFriendRequest($friendRequestId);
+        if ($result) {
+            $this->sendResponse(['message' => 'Friend request denied successfully!'], 200);
+        } else {
+            $this->sendResponse(['error' => 'Failed to deny friend request.'], 500);
+        }
     }
 
     private function getFriendRequests()
     {
         $userId = $_SESSION['user_id'] ?? '';
+        if (empty($userId)) {
+            $this->sendResponse(['error' => 'You are not logged in!'], 401);
+        }
+        $friendRequests = User::getFriendRequests($userId);
+        $this->sendResponse($friendRequests, 200);
+    }
+
+    private function cancelFriendRequest()
+    {
+        $body = json_decode(file_get_contents('php://input'), true);
+        $userId = $_SESSION['user_id'] ?? '';
+        if (empty($userId)) {
+            $this->sendResponse(['error' => 'You are not logged in!'], 401);
+        }
+        $friendRequestId = $body['friend_request_id'] ?? '';
+        if (empty($friendRequestId)) {
+            $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
+        }
+        $friendRequest = User::getFriendRequestById($friendRequestId);
+        if (!$friendRequest || ($friendRequest['user1Id'] != $userId && $friendRequest['user2Id'] != $userId)) {
+            $this->sendResponse(['error' => 'Friend request not found.'], 404);
+        }
+        if ($friendRequest['accepted']) {
+            $this->sendResponse(['error' => 'Friend request already accepted.'], 400);
+        }
+        if ($friendRequest['user1Id'] != $userId) {
+            $this->sendResponse(['error' => "You can't cancel this friend request, please reject it instead."], 403);
+        }
+        $result = User::deleteFriendRequest($friendRequestId);
+        if ($result) {
+            $this->sendResponse(['message' => 'Friend request canceled successfully!'], 200);
+        } else {
+            $this->sendResponse(['error' => 'Failed to cancel friend request.'], 500);
+        }
+    }
+
+    private function removeFriend()
+    {
+        $body = json_decode(file_get_contents('php://input'), true);
+        $userId = $_SESSION['user_id'] ?? '';
+        if (empty($userId)) {
+            $this->sendResponse(['error' => 'You are not logged in!'], 401);
+        }
+        $friendRequestId = $body['friend_request_id'] ?? '';
+        if (empty($friendRequestId)) {
+            $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
+        }
+        $friendRequest = User::getFriendRequestById($friendRequestId);
+        if (!$friendRequest || ($friendRequest['user1Id'] != $userId && $friendRequest['user2Id'] != $userId)) {
+            $this->sendResponse(['error' => 'Friend request not found.'], 404);
+        }
+        if (!$friendRequest['accepted']) {
+            $this->sendResponse(['error' => 'Friend request not accepted yet.'], 400);
+        }
+        $result = User::deleteFriendRequest($friendRequestId);
+        if ($result) {
+            $this->sendResponse(['message' => 'Friend removed successfully!'], 200);
+        } else {
+            $this->sendResponse(['error' => 'Failed to remove friend.'], 500);
+        }
     }
 
     private function sendResponse(mixed $data, int $statusCode)
