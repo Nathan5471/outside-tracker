@@ -70,6 +70,122 @@ class Activity
     return $result->fetch_all(MYSQLI_ASSOC);
   }
 
+  public static function getDailyLeaderboard()
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE activityDate = CURDATE() GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getWeeklyLeaderboard()
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEARWEEK(activityDate, 1) = YEARWEEK(CURDATE(), 1) GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getMonthlyLeaderboard()
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEAR(activityDate) = YEAR(CURDATE()) AND MONTH(activityDate) = MONTH(CURDATE()) GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getAllTimeLeaderboard()
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getFriendDailyLeaderboard(int $userId)
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE activityDate = CURDATE() AND userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getFriendWeeklyLeaderboard(int $userId)
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEARWEEK(activityDate, 1) = YEARWEEK(CURDATE(), 1) AND userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getFriendMonthlyLeaderboard(int $userId)
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEAR(activityDate) = YEAR(CURDATE()) AND MONTH(activityDate) = MONTH(CURDATE()) AND userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
+  public static function getFriendAllTimeLeaderboard(int $userId)
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $stmt = $db->prepare($sql);
+    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
   public static function deleteActivity(int $id)
   {
     $db = getDatabaseConnection();
