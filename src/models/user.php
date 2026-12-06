@@ -57,7 +57,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "INSERT INTO friend_requests (user1_id, user2_id) VALUES (?, ?)";
+    $sql = "INSERT INTO friends (user1Id, user2Id) VALUES (?, ?)";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("ii", $user1Id, $user2Id);
     $result = $stmt->execute();
@@ -72,7 +72,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "SELECT * FROM friend_requests WHERE (user1_id = ? AND user2_id = ?) OR (user1_id = ? AND user2_id = ?)";
+    $sql = "SELECT * FROM friends WHERE (user1Id = ? AND user2Id = ?) OR (user1Id = ? AND user2Id = ?)";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("iiii", $user1Id, $user2Id, $user2Id, $user1Id);
     $stmt->execute();
@@ -88,7 +88,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "SELECT * FROM friend_requests WHERE id = ?";
+    $sql = "SELECT * FROM friends WHERE id = ?";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("i", $friendRequestId);
     $stmt->execute();
@@ -104,7 +104,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "SELECT * FROM friend_requests WHERE user1_id = ? or user2_id = ?";
+    $sql = "SELECT * FROM friends WHERE user1Id = ? or user2Id = ?";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("ii", $userId, $userId);
     $stmt->execute();
@@ -120,7 +120,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "UPDATE friend_requests SET accept = 1 WHERE id = ?"; // Apparently MySQL lets you use 1 as true
+    $sql = "UPDATE friends SET accepted = 1 WHERE id = ?"; // Apparently MySQL lets you use 1 as true
     $stmt = $db->prepare($sql);
     $stmt->bind_param("i", $friendRequestId);
     $result = $stmt->execute();
@@ -135,7 +135,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "DELETE FROM friend_requests WHERE id = ?";
+    $sql = "DELETE FROM friends WHERE id = ?";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("i", $friendRequestId);
     $result = $stmt->execute();
@@ -150,7 +150,7 @@ class User
     if (!$db) {
       return null;
     }
-    $sql = "DELETE FROM friend_requests WHERE id = ?";
+    $sql = "DELETE FROM friends WHERE id = ?";
     $stmt = $db->prepare($sql);
     $stmt->bind_param("i", $friendRequestId);
     $result = $stmt->execute();

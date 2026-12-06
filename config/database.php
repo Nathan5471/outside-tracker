@@ -30,7 +30,7 @@ function getDatabaseConnection()
         password VARCHAR(255) NOT NULL
     )";
     $connection->query($sql);
-    $sql = "CREATE TABLE IF NOT EXISTS friend (
+    $sql = "CREATE TABLE IF NOT EXISTS friends (
         id INT AUTO_INCREMENT PRIMARY KEY,
         user1Id INT NOT NULL,
         user2Id INT NOT NULL,

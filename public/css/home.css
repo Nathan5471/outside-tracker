@@ -29,7 +29,7 @@ body {
   padding: 20px;
   border-radius: 10px;
   background-color: #5c765e;
-  width: 60%;
+  width: 85%;
 }
 
 .activitiesHeader {
@@ -137,6 +137,43 @@ body {
   align-items: center;
   justify-content: center;
   width: 33%;
+}
+
+.sendFriendRequest {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: #5c765e;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.sendFriendRequest input {
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+  background-color: #8d9f8e;
+  width: 200px;
+}
+
+.sendFriendRequest button {
+  margin-left: 5px;
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+  background-color: #8d9f8e;
+}
+
+.sendFriendRequest button:hover {
+  background-color: #b9c4ba;
 }
 
 .rightContainer {

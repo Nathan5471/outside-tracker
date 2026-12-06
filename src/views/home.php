@@ -11,6 +11,12 @@ $activities = Activity::getUserAcitivities($_SESSION['user_id']);
 $activities = array_values($activities);
 $friendRequests = User::getFriendRequests($_SESSION['user_id']);
 $friendRequests = array_values($friendRequests);
+$friends = array_filter($friendRequests, function ($friendRequest) {
+    return $friendRequest['accepted'] == 1;
+});
+$friendRequests = array_filter($friendRequests, function ($friendRequest) {
+    return $friendRequest['accepted'] == 0;
+});
 ?>
 
 <!DOCTYPE html>
@@ -60,8 +66,12 @@ $friendRequests = array_values($friendRequests);
                 <input type="text" id="friendUsername" placeholder="Enter username">
                 <button id="sendFriendRequestButton">Send</button>
             </div>
-            <div class="friendRequests"></div>
-            <div class="friendList"></div>
+            <div class="friendRequests">
+                <h2>Friend Requests</h2>
+            </div>
+            <div class="friendList">
+                <h2>Friends</h2>
+            </div>
         </div>
         <div class="rightContainer">
             <div class="dailyPercent">
@@ -164,8 +174,40 @@ $friendRequests = array_values($friendRequests);
     }
     generateHeatmap();
 
+    function sendFriendRequest() {
+        const username = document.getElementById("friendUsername").value;
+        if (!username) {
+            alert("Please enter a username.");
+            return;
+        }
+        fetch("/api/auth/friend-request", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                username
+            })
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                document.getElementById("friendUsername").value = "";
+                alert("Friend request sent!");
+            } else {
+                alert(data.error || "Failed to send friend request.");
+            }
+        })
+    }
+
     document.getElementById("sortActivities").addEventListener("change", sortActivities);
     document.getElementById("searchActivities").addEventListener("input", searchActivities);
+
+    document.getElementById("friendUsername").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            sendFriendRequest();
+        }
+    });
+    document.getElementById("sendFriendRequestButton").addEventListener("click", sendFriendRequest);
 
     document.getElementById("logoutButton").addEventListener("click", async function(event) {
         const response = await fetch("/api/auth/logout", {
