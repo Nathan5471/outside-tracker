@@ -204,6 +204,18 @@ body {
   margin-bottom: 10px;
 }
 
+.friendRequests a,
+.friendsList a {
+  text-decoration: none;
+  color: inherit;
+  font-size: 20px;
+}
+
+.friendRequests a:hover,
+.friendsList a:hover {
+  text-decoration: underline;
+}
+
 .friendRequest,
 .friend {
   display: flex;

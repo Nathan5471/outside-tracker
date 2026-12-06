@@ -81,10 +81,10 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                     foreach ($friendRequests as $friendRequest) {
                         echo "<div class='friendRequest'>";
                         if ($friendRequest['user1Id'] == $_SESSION['user_id']) {
-                            echo "<p>{$friendRequest['user2']['username']}</p>";
+                            echo "<a href='/profile/{$friendRequest['user2']['username']}'>{$friendRequest['user2']['username']}</a>";
                             echo "<button class='cancelButton' data-id='{$friendRequest['id']}'>Cancel</button>";
                         } else {
-                            echo "<p>{$friendRequest['user1']['username']}</p>";
+                            echo "<a href='/profile/{$friendRequest['user1']['username']}'>{$friendRequest['user1']['username']}</a>";
                             echo "<button class='acceptButton' data-id='{$friendRequest['id']}'>Accept</button>";
                             echo "<button class='declineButton' data-id='{$friendRequest['id']}'>Decline</button>";
                         }
@@ -103,10 +103,10 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                     foreach ($friends as $friend) {
                         echo "<div class='friend'>";
                         if ($friend['user1Id'] == $_SESSION['user_id']) {
-                            echo "<p>{$friend['user2']['username']}</p>";
+                            echo "<a href='/profile/{$friend['user2']['username']}'>{$friend['user2']['username']}</a>";
                             echo "<button class='removeButton' data-id='{$friend['id']}'>Remove</button>";
                         } else {
-                            echo "<p>{$friend['user1']['username']}</p>";
+                            echo "<a href='/profile/{$friend['user1']['username']}'>{$friend['user1']['username']}</a>";
                             echo "<button class='removeButton' data-id='{$friend['id']}'>Remove</button>";
                         }
                         echo "</div>";
