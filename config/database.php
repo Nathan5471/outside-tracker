@@ -1,6 +1,7 @@
 <?php
 
-function getDatabaseConnection() {
+function getDatabaseConnection()
+{
     if (file_exists(__DIR__ . '/../.env')) {
         $file = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
         foreach ($file as $line) {
@@ -29,6 +30,15 @@ function getDatabaseConnection() {
         password VARCHAR(255) NOT NULL
     )";
     $connection->query($sql);
+    $sql = "CREATE TABLE IF NOT EXISTS friend (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user1Id INT NOT NULL,
+        user2Id INT NOT NULL,
+        accepted BOOLEAN NOT NULL DEFAULT FALSE,
+        FOREIGN KEY (user1Id) REFERENCES users(id),
+        FOREIGN KEY (user2Id) REFERENCES users(id)
+    )";
+    $connection->query($sql);
     $sql = "CREATE TABLE IF NOT EXISTS activities (
         id INT AUTO_INCREMENT PRIMARY KEY,
         userId INT NOT NULL,
@@ -41,4 +51,3 @@ function getDatabaseConnection() {
 
     return $connection;
 }
-?>

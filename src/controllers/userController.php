@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . '/../models/user.php';
 
-class UserController {
-    public function index() {
+class UserController
+{
+    public function index()
+    {
         $requestUrl = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
         $requestMethod = $_SERVER['REQUEST_METHOD'];
 
@@ -12,16 +14,25 @@ class UserController {
             $this->handleLogin();
         } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/logout') {
             $this->logout();
+        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request') {
+            $this->sendFriendRequest();
+        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/accept') {
+            $this->acceptFriendRequest();
+        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/deny') {
+            $this->denyFriendRequest();
         } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/user') {
             $this->getUserById();
         } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/public/user/') {
             $this->getUserByUsername();
+        } else if ($requestMethod === 'GET' && $requestUrl === '/api/auth/friend-requests') {
+            $this->getFriendRequests();
         } else if ($requestMethod === 'DELETE' && $requestUrl === '/api/auth/user') {
             $this->deleteUser();
         }
     }
 
-    private function handleSignup() {
+    private function handleSignup()
+    {
         $body = json_decode(file_get_contents('php://input'), true);
         $username = $body['username'] ?? '';
         $password = $body['password'] ?? '';
@@ -40,7 +51,8 @@ class UserController {
         }
     }
 
-    private function handleLogin() {
+    private function handleLogin()
+    {
         $body = json_decode(file_get_contents('php://input'), true);
         $username = $body['username'] ?? '';
         $password = $body['password'] ?? '';
@@ -56,7 +68,8 @@ class UserController {
         }
     }
 
-    private function getUserById() {
+    private function getUserById()
+    {
         $id = $_GET['id'] ?? '';
         if (empty($id)) {
             $this->sendResponse(['error' => 'User ID is required.'], 400);
@@ -73,7 +86,8 @@ class UserController {
         }
     }
 
-    private function getUserByUsername() {
+    private function getUserByUsername()
+    {
         $username = $_GET['username'] ?? '';
         if (empty($username)) {
             $this->sendResponse(['error' => 'Username is required.'], 400);
@@ -89,12 +103,14 @@ class UserController {
         $this->sendResponse($cleanUser, 200);
     }
 
-    private function logout() {
+    private function logout()
+    {
         unset($_SESSION['user_id']);
         $this->sendResponse(['message' => 'Logged out sucessfully!'], 200);
     }
 
-    private function deleteUser() {
+    private function deleteUser()
+    {
         $id = $_SESSION['user_id'] ?? '';
         if (empty($id)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
@@ -108,11 +124,81 @@ class UserController {
         }
     }
 
-    private function sendResponse(mixed $data, int $statusCode) {
+    private function sendFriendRequest()
+    {
+        $body = json_decode(file_get_contents('php://input'), true);
+        $user1Id = $_SESSION['user_id'] ?? '';
+        if (empty($user1Id)) {
+            $this->sendResponse(['error' => 'You are not logged in!'], 401);
+        }
+        $user2Username = $body['username'] ?? '';
+        if (empty($user2Username)) {
+            $this->sendResponse(['error' => 'Username is required.'], 400);
+        }
+        $user2 = User::getUserByUsername($user2Username);
+        if (!$user2) {
+            $this->sendResponse(['error' => 'User not found.'], 404);
+        }
+        $user2Id = $user2['id'];
+        if ($user1Id == $user2Id) {
+            $this->sendResponse(['error' => 'You cannot send a friend request to yourself.'], 400);
+        }
+        $existingRequest = User::getFriendRequest($user1Id, $user2Id);
+        if ($existingRequest) {
+            $this->sendResponse(['error' => 'Friend request already sent.'], 400);
+        }
+        $result = User::sendFriendRequest($user1Id, $user2Id);
+        if ($result) {
+            $this->sendResponse(['message' => 'Friend request sent successfully!'], 200);
+        } else {
+            $this->sendResponse(['error' => 'Failed to send friend request.'], 500);
+        }
+    }
+
+    private function acceptFriendRequest()
+    {
+        $body = json_decode(file_get_contents('php://input'), true);
+        $userId = $_SESSION['user_id'] ?? '';
+        if (empty($userId)) {
+            $this->sendResponse(['error' => 'You are not logged in!'], 401);
+        }
+        $friendRequestId = $body['friend_request_id'] ?? '';
+        if (empty($friendRequestId)) {
+            $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
+        }
+        $friendRequest = User::getFriendRequestById($friendRequestId);
+        if (!$friendRequest || ($friendRequest['user1Id'] != $userId && $friendRequest['user2Id'] != $userId)) {
+            $this->sendResponse(['error' => 'Friend request not found.'], 404);
+        }
+        if ($friendRequest['accepted']) {
+            $this->sendResponse(['error' => 'Friend request already accepted.'], 400);
+        }
+        if ($friendRequest['user2Id'] != $userId) {
+            $this->sendResponse(['error' => 'You are not authorized to accept this friend request.'], 403);
+        }
+        $result = User::acceptFriendRequest($friendRequestId);
+        if ($result) {
+            $this->sendResponse(['message' => 'Friend request accepted successfully!'], 200);
+        } else {
+            $this->sendResponse(['error' => 'Failed to accept friend request.'], 500);
+        }
+    }
+
+    private function denyFriendRequest()
+    {
+        $body = json_decode(file_get_contents('php://input'), true);
+    }
+
+    private function getFriendRequests()
+    {
+        $userId = $_SESSION['user_id'] ?? '';
+    }
+
+    private function sendResponse(mixed $data, int $statusCode)
+    {
         http_response_code($statusCode);
         header('Content-Type: application/json');
         echo json_encode($data);
         exit;
     }
 }
-?>
