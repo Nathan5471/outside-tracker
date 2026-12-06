@@ -104,6 +104,7 @@ body {
 .scrollableContainer {
   display: flex;
   flex-direction: column;
+  width: 100%;
   max-height: 500px;
   overflow-y: auto;
   gap: 10px;
@@ -174,6 +175,77 @@ body {
 
 .sendFriendRequest button:hover {
   background-color: #b9c4ba;
+}
+
+.friendRequests {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #5c765e;
+  padding: 20px;
+  width: 75%;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.friendRequests h2 {
+  font-size: 32px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+.friendRequest {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  background-color: #8d9f8e;
+}
+
+.acceptButton,
+.declineButton,
+.cancelButton,
+.removeButton {
+  padding: 5px;
+  border-radius: 5px;
+  border: none;
+  font-size: 20px;
+  font-family: inherit;
+  color: inherit;
+}
+
+.acceptButton,
+.cancelButton,
+.removeButton {
+  margin-left: auto;
+}
+
+.declineButton {
+  margin-left: 5px;
+}
+
+.acceptButton {
+  background-color: #507d2a;
+}
+
+.acceptButton:hover {
+  background-color: #6ea63c;
+}
+
+.declineButton,
+.cancelButton,
+.removeButton {
+  background-color: #cf352e;
+}
+
+.declineButton:hover,
+.cancelButton:hover,
+.removeButton:hover {
+  background-color: #d34942;
 }
 
 .rightContainer {
