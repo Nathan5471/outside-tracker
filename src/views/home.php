@@ -93,7 +93,7 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                     ?>
                 </div>
             </div>
-            <div class="friendList">
+            <div class="friendsList">
                 <h2>Friends</h2>
                 <div class="scrollableContainer" id="friendList">
                     <?php
@@ -101,13 +101,15 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
                         echo "<p>No friends yet.</p>";
                     }
                     foreach ($friends as $friend) {
+                        echo "<div class='friend'>";
                         if ($friend['user1Id'] == $_SESSION['user_id']) {
                             echo "<p>{$friend['user2']['username']}</p>";
-                            echo "<button class='removeFriendButton' data-id='{$friend['id']}'>Remove</button>";
+                            echo "<button class='removeButton' data-id='{$friend['id']}'>Remove</button>";
                         } else {
                             echo "<p>{$friend['user1']['username']}</p>";
-                            echo "<button class='removeFriendButton' data-id='{$friend['id']}'>Remove</button>";
+                            echo "<button class='removeButton' data-id='{$friend['id']}'>Remove</button>";
                         }
+                        echo "</div>";
                     }
                     ?>
                 </div>
