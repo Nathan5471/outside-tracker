@@ -18,8 +18,8 @@ class UserController
             $this->sendFriendRequest();
         } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/accept') {
             $this->acceptFriendRequest();
-        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/deny') {
-            $this->denyFriendRequest();
+        } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/decline') {
+            $this->declineFriendRequest();
         } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/cancel') {
             $this->cancelFriendRequest();
         } else if ($requestMethod === 'POST' && $requestUrl === '/api/auth/friend-request/remove') {
@@ -166,7 +166,7 @@ class UserController
         if (empty($userId)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
         }
-        $friendRequestId = $body['friend_request_id'] ?? '';
+        $friendRequestId = $body['id'] ?? '';
         if (empty($friendRequestId)) {
             $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
         }
@@ -188,14 +188,14 @@ class UserController
         }
     }
 
-    private function denyFriendRequest()
+    private function declineFriendRequest()
     {
         $body = json_decode(file_get_contents('php://input'), true);
         $userId = $_SESSION['user_id'] ?? '';
         if (empty($userId)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
         }
-        $friendRequestId = $body['friend_request_id'] ?? '';
+        $friendRequestId = $body['id'] ?? '';
         if (empty($friendRequestId)) {
             $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
         }
@@ -207,13 +207,13 @@ class UserController
             $this->sendResponse(['error' => 'Friend request already accepted.'], 400);
         }
         if ($friendRequest['user2Id'] != $userId) {
-            $this->sendResponse(['error' => 'You are not authorized to deny this friend request.'], 403);
+            $this->sendResponse(['error' => 'You are not authorized to decline this friend request.'], 403);
         }
-        $result = User::denyFriendRequest($friendRequestId);
+        $result = User::declineFriendRequest($friendRequestId);
         if ($result) {
-            $this->sendResponse(['message' => 'Friend request denied successfully!'], 200);
+            $this->sendResponse(['message' => 'Friend request declined successfully!'], 200);
         } else {
-            $this->sendResponse(['error' => 'Failed to deny friend request.'], 500);
+            $this->sendResponse(['error' => 'Failed to decline friend request.'], 500);
         }
     }
 
@@ -234,7 +234,7 @@ class UserController
         if (empty($userId)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
         }
-        $friendRequestId = $body['friend_request_id'] ?? '';
+        $friendRequestId = $body['id'] ?? '';
         if (empty($friendRequestId)) {
             $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
         }
@@ -263,7 +263,7 @@ class UserController
         if (empty($userId)) {
             $this->sendResponse(['error' => 'You are not logged in!'], 401);
         }
-        $friendRequestId = $body['friend_request_id'] ?? '';
+        $friendRequestId = $body['id'] ?? '';
         if (empty($friendRequestId)) {
             $this->sendResponse(['error' => 'Friend request ID is required.'], 400);
         }

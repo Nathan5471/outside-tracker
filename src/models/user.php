@@ -129,7 +129,7 @@ class User
     return $result;
   }
 
-  public static function denyFriendRequest(int $friendRequestId)
+  public static function declineFriendRequest(int $friendRequestId)
   {
     $db = getDatabaseConnection();
     if (!$db) {

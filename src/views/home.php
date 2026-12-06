@@ -11,6 +11,11 @@ $activities = Activity::getUserAcitivities($_SESSION['user_id']);
 $activities = array_values($activities);
 $friendRequests = User::getFriendRequests($_SESSION['user_id']);
 $friendRequests = array_values($friendRequests);
+$friendRequests = array_map(function ($friendRequest) {
+    $friendRequest['user1'] = User::getUserById($friendRequest['user1Id']);
+    $friendRequest['user2'] = User::getUserById($friendRequest['user2Id']);
+    return $friendRequest;
+}, $friendRequests);
 $friends = array_filter($friendRequests, function ($friendRequest) {
     return $friendRequest['accepted'] == 1;
 });
@@ -68,9 +73,44 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
             </div>
             <div class="friendRequests">
                 <h2>Friend Requests</h2>
+                <div class="scrollableContainer" id="friendRequestsList">
+                    <?php
+                    if ($friendRequests === []) {
+                        echo "<p>No friend requests.</p>";
+                    }
+                    foreach ($friendRequests as $friendRequest) {
+                        echo "<div class='friendRequest'>";
+                        if ($friendRequest['user1Id'] == $_SESSION['user_id']) {
+                            echo "<p>{$friendRequest['user2']['username']}</p>";
+                            echo "<button class='cancelButton' data-id='{$friendRequest['id']}'>Cancel</button>";
+                        } else {
+                            echo "<p>{$friendRequest['user1']['username']}</p>";
+                            echo "<button class='acceptButton' data-id='{$friendRequest['id']}'>Accept</button>";
+                            echo "<button class='declineButton' data-id='{$friendRequest['id']}'>Decline</button>";
+                        }
+                        echo "</div>";
+                    }
+                    ?>
+                </div>
             </div>
             <div class="friendList">
                 <h2>Friends</h2>
+                <div class="scrollableContainer" id="friendList">
+                    <?php
+                    if ($friends === []) {
+                        echo "<p>No friends yet.</p>";
+                    }
+                    foreach ($friends as $friend) {
+                        if ($friend['user1Id'] == $_SESSION['user_id']) {
+                            echo "<p>{$friend['user2']['username']}</p>";
+                            echo "<button class='removeFriendButton' data-id='{$friend['id']}'>Remove</button>";
+                        } else {
+                            echo "<p>{$friend['user1']['username']}</p>";
+                            echo "<button class='removeFriendButton' data-id='{$friend['id']}'>Remove</button>";
+                        }
+                    }
+                    ?>
+                </div>
             </div>
         </div>
         <div class="rightContainer">
@@ -198,6 +238,78 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
         })
     }
 
+    function acceptFriendRequest(id) {
+        fetch('/api/auth/friend-request/accept', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id
+            })
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to accept friend request.");
+            }
+        })
+    }
+
+    function declineFriendRequest(id) {
+        fetch('/api/auth/friend-request/decline', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id
+            })
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to decline friend request.");
+            }
+        })
+    }
+
+    function cancelFriendRequest(id) {
+        fetch('/api/auth/friend-request/cancel', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id
+            })
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to cancel friend request.");
+            }
+        })
+    }
+
+    function removeFriend(id) {
+        fetch('/api/auth/friend-request/remove', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                id
+            })
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to remove friend.");
+            }
+        })
+    }
+
     document.getElementById("sortActivities").addEventListener("change", sortActivities);
     document.getElementById("searchActivities").addEventListener("input", searchActivities);
 
@@ -208,6 +320,31 @@ $friendRequests = array_filter($friendRequests, function ($friendRequest) {
         }
     });
     document.getElementById("sendFriendRequestButton").addEventListener("click", sendFriendRequest);
+
+    document.querySelectorAll(".acceptButton").forEach(button => {
+        button.addEventListener("click", function() {
+            const id = this.getAttribute("data-id");
+            acceptFriendRequest(id);
+        })
+    })
+    document.querySelectorAll(".declineButton").forEach(button => {
+        button.addEventListener("click", function() {
+            const id = this.getAttribute("data-id");
+            declineFriendRequest(id);
+        })
+    })
+    document.querySelectorAll(".cancelButton").forEach(button => {
+        button.addEventListener("click", function() {
+            const id = this.getAttribute("data-id");
+            cancelFriendRequest(id);
+        })
+    })
+    document.querySelectorAll(".removeFriendButton").forEach(button => {
+        button.addEventListener("click", function() {
+            const id = this.getAttribute("data-id");
+            removeFriend(id);
+        })
+    })
 
     document.getElementById("logoutButton").addEventListener("click", async function(event) {
         const response = await fetch("/api/auth/logout", {
