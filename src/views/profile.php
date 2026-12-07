@@ -26,11 +26,16 @@ $activities = Activity::getUserAcitivities($user['id']);
     <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/profile.css">
     <link rel="stylesheet" href="/css/navbar.css">
+    <script src="/js/navbar.js" defer></script>
 </head>
 
 <body>
     <nav>
         <a href="/" class="title">Outside Tracker</a>
+        <div class="userSearch">
+            <input type="text" id="userSearchInput" placeholder="Search users...">
+            <button id="userSearchButton" class="searchButton">Search</button>
+        </div>
         <div class="navRight">
             <a href="/about">About</a>
             <a href="/swamp">Swamp</a>

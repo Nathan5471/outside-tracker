@@ -2,6 +2,7 @@ nav {
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   background-color: #816645;
   padding: 10px 20px;
 }
@@ -26,10 +27,44 @@ nav a.title:hover {
   text-decoration: none;
 }
 
+.userSearch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.userSearch input {
+  padding: 5px;
+  font-family: inherit;
+  font-size: 18px;
+  border: none;
+  border-radius: 4px;
+  background-color: #a7947d;
+}
+
+.userSearch input:focus {
+  outline: none;
+}
+
+.userSearch button.searchButton {
+  background-color: #a7947d;
+  color: inherit;
+  font-family: inherit;
+  font-size: 18px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.userSearch button.searchButton:hover {
+  text-decoration: none;
+  background-color: #c9bdaf;
+}
+
 .navRight {
   display: flex;
   flex-direction: row;
-  margin-left: auto;
   gap: 15px;
 }
 
