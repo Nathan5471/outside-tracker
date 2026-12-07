@@ -40,6 +40,12 @@ if ($requestUrl === '/signup') {
         exit;
     }
     require_once __DIR__ . '/../src/views/createActivity.php';
+} else if (str_starts_with($requestUrl, '/search/')) {
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: /login');
+        exit;
+    }
+    require_once __DIR__ . '/../src/views/search.php';
 } else if (str_starts_with($requestUrl, '/activity/')) {
     if (!isset($_SESSION['user_id'])) {
         header('Location: /login');

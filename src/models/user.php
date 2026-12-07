@@ -144,6 +144,23 @@ class User
     return $result;
   }
 
+  public static function searchUsers(string $searchTerm)
+  {
+    $db = getDatabaseConnection();
+    if (!$db) {
+      return null;
+    }
+    $searchTerm = "%" . $searchTerm . "%";
+    $sql = "SELECT * FROM users WHERE username LIKE ?";
+    $stmt = $db->prepare($sql);
+    $stmt->bind_param("s", $searchTerm);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    $stmt->close();
+    $db->close();
+    return $result->fetch_all(MYSQLI_ASSOC);
+  }
+
   public static function deleteFriendRequest(int $friendRequestId)
   {
     $db = getDatabaseConnection();
