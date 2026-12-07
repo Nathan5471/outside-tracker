@@ -1,0 +1,122 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  background-color: #e6dfcd;
+  color: #333333;
+  font-family: "Bubblegum Sans", sans-serif;
+  font-style: normal;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+}
+
+.container h1 {
+  font-size: 48px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.leaderboardContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+}
+
+.leaderboardOptions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #5c765e;
+}
+
+.leaderboardOptions h2 {
+  font-size: 32px;
+  margin: 0;
+  margin-bottom: 10px;
+}
+
+.leaderboardOptions button {
+  color: inherit;
+  font-family: inherit;
+  font-weight: bold;
+  font-size: 20px;
+  background-color: #8d9f8e;
+  width: 100%;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  margin-bottom: 5px;
+}
+
+.leaderboardOptions button:hover {
+  background-color: #b9c4ba;
+  cursor: pointer;
+}
+
+.leaderboardOptions button.active {
+  background-color: #eac866;
+}
+
+.leaderboardOptions button.active:hover {
+  background-color: #f2dda1;
+  cursor: pointer;
+}
+
+.leaderboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #5c765e;
+  padding: 20px;
+  border-radius: 10px;
+  width: 35%;
+}
+
+.leaderboard h2 {
+  font-size: 38px;
+  margin: 0;
+  margin-bottom: 20px;
+}
+
+.leaderboardData {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow-y: auto;
+  max-height: 400px;
+  align-items: center;
+}
+
+.leaderboardEntry {
+  display: flex;
+  flex-direction: row;
+  width: 95%;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #8d9f8e;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.leaderboardEntry p {
+  font-size: 24px;
+  margin: 0;
+}
+
+.leaderboardEntry a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.leaderboardEntry a:hover {
+  text-decoration: underline;
+}

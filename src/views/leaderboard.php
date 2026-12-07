@@ -80,10 +80,10 @@ $friendsAllTimeLeaderboard = array_map(function ($entry) {
         <div class="leaderboardContainer">
             <div class="leaderboardOptions">
                 <h2>Leaderboard Options</h2>
-                <button id="everyoneButton" data-type="everyone">Everyone</button>
+                <button id="everyoneButton" class="active" data-type="everyone">Everyone</button>
                 <button id="friendsButton" data-type="friends">Friends</button>
                 <h2>Time Range</h2>
-                <button id="dailyButton" data-range="daily">Daily</button>
+                <button id="dailyButton" class="active" data-range="daily">Daily</button>
                 <button id="weeklyButton" data-range="weekly">Weekly</button>
                 <button id="monthlyButton" data-range="monthly">Monthly</button>
                 <button id="allTimeButton" data-range="allTime">All Time</button>
@@ -145,7 +145,7 @@ $friendsAllTimeLeaderboard = array_map(function ($entry) {
         leaderboardData.forEach((entry, index) => {
             const entryDiv = document.createElement('div');
             entryDiv.classList.add('leaderboardEntry');
-            entryDiv.innerHTML = `<p>${index + 1})</p> <a href='/profile/${entry.username}'>${entry.username}</a> - <p>${entry.totalLength} hours</p>`;
+            entryDiv.innerHTML = `<p>${index + 1}) <a href='/profile/${entry.username}'>${entry.username}</a></p><p>${entry.totalLength} hours</p>`;
             leaderboardDataDiv.appendChild(entryDiv);
         })
     }
