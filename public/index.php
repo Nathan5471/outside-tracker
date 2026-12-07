@@ -28,6 +28,12 @@ if ($requestUrl === '/signup') {
         exit;
     }
     require_once __DIR__ . '/../src/views/swamp.php';
+} else if ($requestUrl === '/leaderboard') {
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: /login');
+        exit;
+    }
+    require_once __DIR__ . '/../src/views/leaderboard.php';
 } else if ($requestUrl === '/create') {
     if (!isset($_SESSION['user_id'])) {
         header('Location: /login');
