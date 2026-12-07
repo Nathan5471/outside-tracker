@@ -133,9 +133,9 @@ class Activity
       return null;
     }
 
-    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE activityDate = CURDATE() AND userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE activityDate = CURDATE() AND (userId = ? OR userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE (user1Id = ? OR user2Id = ?) AND accepted = 1)) GROUP BY userId ORDER BY totalLength DESC";
     $stmt = $db->prepare($sql);
-    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->bind_param("iiii", $userId, $userId, $userId, $userId);
     $stmt->execute();
     $result = $stmt->get_result();
     return $result->fetch_all(MYSQLI_ASSOC);
@@ -148,9 +148,9 @@ class Activity
       return null;
     }
 
-    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEARWEEK(activityDate, 1) = YEARWEEK(CURDATE(), 1) AND userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEARWEEK(activityDate, 1) = YEARWEEK(CURDATE(), 1) AND (userId = ? OR userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE (user1Id = ? OR user2Id = ?) AND accepted = 1)) GROUP BY userId ORDER BY totalLength DESC";
     $stmt = $db->prepare($sql);
-    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->bind_param("iiii", $userId, $userId, $userId, $userId);
     $stmt->execute();
     $result = $stmt->get_result();
     return $result->fetch_all(MYSQLI_ASSOC);
@@ -163,9 +163,9 @@ class Activity
       return null;
     }
 
-    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEAR(activityDate) = YEAR(CURDATE()) AND MONTH(activityDate) = MONTH(CURDATE()) AND userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE YEAR(activityDate) = YEAR(CURDATE()) AND MONTH(activityDate) = MONTH(CURDATE()) AND (userId = ? OR userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE (user1Id = ? OR user2Id = ?) AND accepted = 1)) GROUP BY userId ORDER BY totalLength DESC";
     $stmt = $db->prepare($sql);
-    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->bind_param("iiii", $userId, $userId, $userId, $userId);
     $stmt->execute();
     $result = $stmt->get_result();
     return $result->fetch_all(MYSQLI_ASSOC);
@@ -178,9 +178,9 @@ class Activity
       return null;
     }
 
-    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE user1Id = ? OR user2Id = ?) GROUP BY userId ORDER BY totalLength DESC";
+    $sql = "SELECT userId, SUM(activityLength) as totalLength FROM activities WHERE (userId = ? OR userId IN (SELECT CASE WHEN user1Id = ? THEN user2Id ELSE user1Id END FROM friends WHERE (user1Id = ? OR user2Id = ?) AND accepted = 1)) GROUP BY userId ORDER BY totalLength DESC";
     $stmt = $db->prepare($sql);
-    $stmt->bind_param("iii", $userId, $userId, $userId);
+    $stmt->bind_param("iiii", $userId, $userId, $userId, $userId);
     $stmt->execute();
     $result = $stmt->get_result();
     return $result->fetch_all(MYSQLI_ASSOC);
