@@ -14,7 +14,7 @@ This is built with PHP (it's my first project with PHP)! For the Database I am u
 
 ## How to Use
 
-Visit https://outside.nathanc.me/ and create an account to start logging your activities every day and reach 4 hours of outside time each day. After your friends sign up, send them a friend request and start competing!
+Visit https://outside.nathanc.me/ and create an account to start logging your activities every day and reach 4 hours of outside time each day. After your friends sign up, send them a friend request and start competing! Try it out with the username "test" and password "test" if you don't want to create an account!
 
 ## Screenshots
 
