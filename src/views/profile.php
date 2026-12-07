@@ -146,6 +146,12 @@ $activities = Activity::getUserAcitivities($user['id']);
             heatmapGrid.appendChild(cell);
             const datesActivities = ogActivities.filter(activity => activity.activityDate === dateString);
             const totalHours = datesActivities.reduce((sum, activity) => sum + activity.activityLength, 0);
+            const newDateString = date.toLocaleDateString(undefined, {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+            });
+            cell.dataset.tooltip = `${newDateString} - ${totalHours} hours`;
             if (totalHours === 0) {
                 cell.classList.add("level0");
             } else if (totalHours < 1) {
