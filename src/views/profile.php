@@ -34,6 +34,7 @@ $activities = Activity::getUserAcitivities($user['id']);
         <div class="navRight">
             <a href="/about">About</a>
             <a href="/swamp">Swamp</a>
+            <a href="/leaderboard">Leaderboard</a>
             <a href="/create">Add Activity</a>
             <button id="logoutButton">Logout</button>
         </div>
